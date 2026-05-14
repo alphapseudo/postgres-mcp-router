@@ -1,4 +1,22 @@
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { z } from "zod";
+
+const APP_NAME = "postgres-mcp-router";
+
+function defaultCatalogPath(): string {
+  const home = homedir();
+  if (process.platform === "darwin") {
+    return join(home, "Library", "Caches", APP_NAME, "catalog.sqlite");
+  }
+  if (process.platform === "win32") {
+    const base =
+      process.env.LOCALAPPDATA ?? join(home, "AppData", "Local");
+    return join(base, APP_NAME, "Cache", "catalog.sqlite");
+  }
+  const base = process.env.XDG_CACHE_HOME ?? join(home, ".cache");
+  return join(base, APP_NAME, "catalog.sqlite");
+}
 
 const DatabaseEntrySchema = z.object({
   url: z.string().min(1, "url is required"),
@@ -25,7 +43,7 @@ export interface ServerConfig {
 }
 
 const DEFAULTS = {
-  catalogPath: "./data/catalog.sqlite",
+  catalogPath: defaultCatalogPath(),
   embeddingModelId: "Xenova/all-MiniLM-L6-v2",
   statementTimeoutMs: 30_000,
   maxRows: 1_000,

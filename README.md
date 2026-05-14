@@ -53,7 +53,7 @@ export POSTGRES_MCP_DB_CRM_DESCRIPTION='Customers, accounts, support tickets'
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `POSTGRES_MCP_CATALOG_PATH` | `./data/catalog.sqlite` | SQLite catalog location. |
+| `POSTGRES_MCP_CATALOG_PATH` | platform cache dir (see below) | SQLite catalog location. |
 | `POSTGRES_MCP_EMBEDDING_MODEL` | `Xenova/all-MiniLM-L6-v2` | Hugging Face model id loaded via `@xenova/transformers`. Downloaded once and cached locally. |
 | `POSTGRES_MCP_STATEMENT_TIMEOUT_MS` | `30000` | Per-statement and idle-in-transaction timeout. |
 | `POSTGRES_MCP_MAX_ROWS` | `1000` | Server-side row cap returned to the client. |
@@ -170,6 +170,18 @@ npm test
 - The first run downloads the embedding model (about 25 MB for the default MiniLM model). Subsequent runs use the local `~/.cache/huggingface` cache.
 - Indexing introspects every non-system schema by default. Use `schemaAllowlist`/`schemaBlocklist` per database to scope the catalog.
 - Catalog and embeddings are stored in SQLite at `POSTGRES_MCP_CATALOG_PATH`. Cosine similarity is computed in-process; this is appropriate for catalogs up to roughly low thousands of tables across several databases.
+
+### Default catalog location
+
+If `POSTGRES_MCP_CATALOG_PATH` is unset, the server writes to a platform-appropriate cache directory.
+
+| Platform | Default path |
+|----------|--------------|
+| macOS | `~/Library/Caches/postgres-mcp-router/catalog.sqlite` |
+| Linux | `${XDG_CACHE_HOME:-~/.cache}/postgres-mcp-router/catalog.sqlite` |
+| Windows | `%LOCALAPPDATA%\postgres-mcp-router\Cache\catalog.sqlite` |
+
+The directory is created automatically on first index. The catalog is regenerable — deleting it just forces the next startup (or the next `refresh_catalog` call) to rebuild.
 
 ## Safety model
 

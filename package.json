@@ -1,6 +1,6 @@
 {
   "name": "@wanderfaux/postgres-mcp-router",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only PostgreSQL MCP server with multi-database semantic routing.",
   "type": "module",
   "main": "dist/index.js",
