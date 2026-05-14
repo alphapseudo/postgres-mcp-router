@@ -1,4 +1,4 @@
-# @wanderfaux/postgres-mcp-router
+Postgres MCP Router
 
 [![npm](https://img.shields.io/npm/v/@wanderfaux/postgres-mcp-router.svg)](https://www.npmjs.com/package/@wanderfaux/postgres-mcp-router)
 
