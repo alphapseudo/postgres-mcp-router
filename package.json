@@ -1,0 +1,64 @@
+{
+  "name": "@wanderfaux/postgres-mcp-router",
+  "version": "0.1.0",
+  "description": "Read-only PostgreSQL MCP server with multi-database semantic routing.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "postgres-mcp-router": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "postgres",
+    "postgresql",
+    "semantic-search",
+    "embeddings",
+    "router",
+    "cursor"
+  ],
+  "author": "Andrew Fake",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alphapseudo/postgres-mcp-router.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alphapseudo/postgres-mcp-router/issues"
+  },
+  "homepage": "https://github.com/alphapseudo/postgres-mcp-router#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@xenova/transformers": "^2.17.2",
+    "better-sqlite3": "^12.10.0",
+    "pg": "^8.20.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^25.7.0",
+    "@types/pg": "^8.20.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.6"
+  }
+}
